@@ -15,6 +15,7 @@ jobs:
               cp -r BitPerfectPlayer/* .
               rm -rf BitPerfectPlayer
             fi
+            sed -i 's/isMinifyEnabled/minifyEnabled/' app/build.gradle 2>/dev/null || true
             rm -f "$ZIP"
           fi
           ls -la
