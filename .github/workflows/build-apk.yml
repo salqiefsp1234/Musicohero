@@ -24,6 +24,11 @@ jobs:
           if 'prefab' not in s:
               s = s.replace('android {', 'android {\n    buildFeatures {\n        prefab true\n    }', 1)
           open(p, 'w').write(s)
+          m = 'app/src/main/AndroidManifest.xml'
+          xm = open(m).read()
+          if 'Theme.AppCompat' not in xm:
+              xm = xm.replace('@android:style/Theme.Material.NoActionBar', '@style/Theme.AppCompat.Light.NoActionBar')
+              open(m, 'w').write(xm)
           c = 'app/src/main/cpp/native-lib.cpp'
           t = open(c).read()
           if 'rawStream' not in t:
@@ -34,7 +39,7 @@ jobs:
               t = t.replace('|| !p->stream)', '|| !rawStream)')
               t = t.replace('r = p->stream->requestStart();', 'p->stream.reset(rawStream);\n    r = p->stream->requestStart();')
               open(c, 'w').write(t)
-          print('patched build.gradle + native-lib.cpp')
+          print('patched build.gradle + manifest + native-lib.cpp')
           PYEOF
           ls -la
       - uses: actions/setup-java@v4
