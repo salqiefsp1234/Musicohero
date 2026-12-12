@@ -1,4 +1,6 @@
 name: Build debug APK
+ on: push
+ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
