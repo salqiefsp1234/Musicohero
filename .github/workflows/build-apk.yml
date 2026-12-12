@@ -24,7 +24,17 @@ jobs:
           if 'prefab' not in s:
               s = s.replace('android {', 'android {\n    buildFeatures {\n        prefab true\n    }', 1)
           open(p, 'w').write(s)
-          print('patched app/build.gradle')
+          c = 'app/src/main/cpp/native-lib.cpp'
+          t = open(c).read()
+          if 'rawStream' not in t:
+              t = t.replace('->setCallback(*p->callback);', '->setCallback(p->callback);')
+              t = t.replace('oboe::AudioStreamBuilder builder;', 'oboe::AudioStreamBuilder builder;\n    oboe::AudioStream *rawStream = nullptr;')
+              t = t.replace('builder.openStream(p->stream)', 'builder.openStream(&rawStream)')
+              t = t.replace('p->stream.reset();', 'rawStream = nullptr;')
+              t = t.replace('|| !p->stream)', '|| !rawStream)')
+              t = t.replace('r = p->stream->requestStart();', 'p->stream.reset(rawStream);\n    r = p->stream->requestStart();')
+              open(c, 'w').write(t)
+          print('patched build.gradle + native-lib.cpp')
           PYEOF
           ls -la
       - uses: actions/setup-java@v4
