@@ -1,6 +1,6 @@
 name: Build debug APK
- on: push
- jobs:
+on: push
+jobs:
   build:
     runs-on: ubuntu-latest
     steps:
@@ -16,7 +16,7 @@ name: Build debug APK
               rm -rf BitPerfectPlayer
             fi
             rm -f "$ZIP"
-            fi
+          fi
           ls -la
       - uses: actions/setup-java@v4
         with:
