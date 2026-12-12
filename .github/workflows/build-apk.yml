@@ -10,12 +10,13 @@ name: Build debug APK
           ZIP=$(ls *.zip 2>/dev/null | head -n 1)
           if [ -n "$ZIP" ]; then
             echo "Unzip $ZIP"
+            unzip -o "$ZIP"
             if [ -d BitPerfectPlayer ]; then
               cp -r BitPerfectPlayer/* .
               rm -rf BitPerfectPlayer
             fi
             rm -f "$ZIP"
-          fi
+            fi
           ls -la
       - uses: actions/setup-java@v4
         with:
@@ -33,4 +34,4 @@ name: Build debug APK
         uses: actions/upload-artifact@v4
         with:
           name: BitPerfectPlayer-apk
-          path: app/build/outputs/apk/debug/
+          path: app/build/outputs/apk/debug/app-debug.apk
